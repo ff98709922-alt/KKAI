@@ -1,92 +1,258 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#101522"><title>KKAI — Your AI Workspace</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b14">
+<title>KKAI - Your AI Workspace</title>
 <style>
-:root{--bg:#0b1020;--panel:#141c30;--panel2:#1b2740;--text:#eef3ff;--muted:#9aa9c4;--line:#2b3955;--accent:#8b7cff;--cyan:#57d6d0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#22234c 0,transparent 34%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
-header{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;background:#0b1020eF;backdrop-filter:blur(14px);z-index:5}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:.4px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--cyan));display:grid;place-items:center;color:#07101c;font-weight:1000}
-.status{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:6px 9px;border-radius:20px}
-main{max-width:1050px;margin:auto;padding:22px 15px 40px}
-.hero{margin:8px 0 20px}.hero h1{font-size:clamp(27px,6vw,42px);margin:0 0 7px}.hero p{color:var(--muted);margin:0}
-.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}.tab{white-space:nowrap;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--muted);padding:10px 14px}.tab.active{background:#29294c;color:white;border-color:#7468df}
-.layout{display:grid;grid-template-columns:1fr 280px;gap:14px}.card{background:linear-gradient(160deg,#18223a,#11192b);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}.card h2{font-size:18px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);margin:0 0 14px}
-#chatLog{height:390px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:4px 2px 14px}.bubble{max-width:92%;padding:11px 13px;border-radius:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.bot{align-self:flex-start;background:#202d49;border:1px solid #344362}.user{align-self:flex-end;background:#5146a4}.bubble small{display:block;color:#b9c7e2;font-size:10px;margin-bottom:4px}
-.compose{display:flex;gap:8px;align-items:end}.compose textarea{flex:1;resize:vertical;min-height:48px;max-height:140px;background:#0c1425;color:white;border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}.primary{border:0;background:linear-gradient(135deg,#8b7cff,#52cfc9);color:#07101c;font-weight:900;border-radius:12px;padding:12px 16px}.secondary{border:1px solid var(--line);background:#202a40;color:white;border-radius:10px;padding:9px 12px}
-.side{display:flex;flex-direction:column;gap:12px}.feature{padding:13px;border-radius:13px;background:#111a2d;border:1px solid var(--line)}.feature b{display:block;margin-bottom:4px}.feature span{font-size:12px;color:var(--muted)}
-label{font-size:12px;color:#c5d1e6;display:block;margin:12px 0 6px}input,select,textarea.code{width:100%;background:#0c1425;border:1px solid var(--line);border-radius:10px;color:white;padding:11px;outline:none}
-#settings{margin-top:14px}#settings details{border:1px solid var(--line);border-radius:14px;padding:12px;background:#111a2d}summary{cursor:pointer;font-weight:700}
-.notice{font-size:12px;color:#e6c98a;line-height:1.5;background:#332b1d;border:1px solid #675331;padding:10px;border-radius:10px;margin-top:12px}
-#codingPanel,#imagePanel{display:none}.codearea{width:100%;min-height:230px;background:#08101d;color:#d9e7ff;border:1px solid var(--line);border-radius:12px;padding:12px;font:13px ui-monospace,monospace;resize:vertical}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#0c1425;border:1px solid var(--line);padding:12px;border-radius:12px;margin-top:12px;min-height:55px;line-height:1.5}
-.imagePlaceholder{height:230px;border:1px dashed #52617d;border-radius:14px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:18px}
-footer{text-align:center;color:#7585a3;font-size:11px;padding:25px 8px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}#chatLog{height:48vh}.hero{margin-top:5px}}
-@media(max-width:430px){.side{grid-template-columns:1fr}.compose .primary{padding:12px}}
-</style></head>
-<body>
-<header><div class="brand"><div class="logo">K</div> KKAI</div><div class="status" id="apiStatus">AI not connected</div></header>
-<main>
- <section class="hero"><h1>Your ideas. One AI workspace.</h1><p>Personal assistant · Coding helper · Image studio</p></section>
- <nav class="tabs"><button class="tab active" data-tab="chat">✦ Assistant</button><button class="tab" data-tab="coding">⌘ Coding</button><button class="tab" data-tab="image">▧ Image Studio</button></nav>
- <section id="chatPanel" class="layout">
-  <div class="card"><h2>Chat with KKAI</h2><p class="sub">Ask questions, learn, plan, or brainstorm.</p>
-   <div id="chatLog"><div class="bubble bot"><small>KKAI</small>Hi! I'm KKAI. Connect a free-tier AI key in Settings to enable AI replies. Until then, I can help with basic prompts and coding utilities.</div></div>
-   <div class="compose"><textarea id="chatInput" rows="2" placeholder="Message KKAI…"></textarea><button class="primary" id="sendBtn">Send</button></div>
-   <div class="actions"><button class="secondary" id="clearChat">Clear chat</button><button class="secondary" id="voiceBtn">🎙 Speak</button></div>
-  </div>
-  <aside class="side"><div class="card"><h2>What KKAI can do</h2><div class="feature"><b>✦ Personal assistant</b><span>Explain topics, create plans, answer questions.</span></div><div class="feature"><b>⌘ Coding partner</b><span>Write, explain and debug code.</span></div><div class="feature"><b>▧ Image studio</b><span>Prepare image prompts and open a compatible image tool.</span></div></div>
-  <div class="card"><h2>Quick prompts</h2><div class="actions"><button class="secondary quick" data-p="Explain JavaScript in simple Hindi with examples.">Learn JavaScript</button><button class="secondary quick" data-p="Help me plan a simple Android-friendly website.">Plan a website</button><button class="secondary quick" data-p="Give me five creative ideas for a fantasy village image.">Image ideas</button></div></div></aside>
- </section>
- <section id="codingPanel" class="card"><h2>KKAI Coding Lab</h2><p class="sub">Write code, ask KKAI to explain or debug it. You can also use local formatting helpers without connecting AI.</p>
-  <label for="codeLang">Language</label><select id="codeLang"><option>HTML</option><option>CSS</option><option>JavaScript</option><option>Python</option></select>
-  <label for="codeInput">Your code or coding request</label><textarea id="codeInput" class="codearea" placeholder="Paste code here, or describe what you want to build…"></textarea>
-  <div class="actions"><button class="primary" id="explainCode">Explain code</button><button class="primary" id="debugCode">Find bugs</button><button class="primary" id="writeCode">Create code</button><button class="secondary" id="copyCode">Copy text</button></div><div class="result" id="codeResult">Your coding help will appear here.</div>
- </section>
- <section id="imagePanel" class="card"><h2>KKAI Image Studio</h2><p class="sub">Create a detailed prompt for an image, then use an image generator.</p>
-  <label for="imagePrompt">Describe your image</label><textarea id="imagePrompt" rows="4" placeholder="Example: a peaceful Japanese village at sunset, cinematic 3D illustration…"></textarea>
-  <div class="actions"><button class="primary" id="improvePrompt">Improve prompt with KKAI</button><button class="secondary" id="copyPrompt">Copy prompt</button></div>
-  <div class="result" id="imageResult">Your improved image prompt will appear here.</div>
-  <div class="notice">Important: the Gemini API free tier currently covers selected text models, but Gemini image-generation API models are listed as paid, not free. This first version prepares prompts; it does not pretend to generate images for free. <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener" style="color:#ffe2a1">Check current pricing</a>.</div>
- </section>
- <section id="settings"><details><summary>⚙ Settings — connect free AI</summary>
-  <label for="apiKey">Gemini API key</label><input id="apiKey" type="password" autocomplete="off" placeholder="Paste your own API key here">
-  <div class="actions"><button class="primary" id="saveKey">Save on this device</button><button class="secondary" id="forgetKey">Forget key</button></div>
-  <p class="sub" style="margin-top:10px">A Gemini text-model free tier is available with usage limits; availability and quotas can change. <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener" style="color:#b9c7ff">Official pricing</a>.</p>
-  <div class="notice">Safety & privacy: do not paste passwords or someone else's key. For a public website, never put a secret key in the HTML or GitHub. This personal version stores the key only in this browser's local storage, but requests are sent to Google. Use an account with a parent/guardian's help if required by the provider's age rules.</div>
- </details></section>
- <footer>KKAI · Personal learning project · Free-tier limits apply</footer>
-</main>
-<script>
-(()=>{
-const $=id=>document.getElementById(id);
-const MODEL='gemini-2.5-flash';
-let history=[];
-function getKey(){return localStorage.getItem('kkai_gemini_key')||''}
-function status(){ $('apiStatus').textContent=getKey()?'Free AI key saved':'AI not connected';$('apiKey').value=getKey()}
-function addBubble(who,text){let d=document.createElement('div');d.className='bubble '+(who==='You'?'user':'bot');let s=document.createElement('small');s.textContent=who;d.append(s,document.createTextNode(text));$('chatLog').appendChild(d);$('chatLog').scrollTop=$('chatLog').scrollHeight}
-async function ask(prompt,system='You are KKAI, a helpful, friendly personal assistant. Answer clearly and safely. The user may prefer Hindi or Hinglish; follow their language. For coding, explain code and provide complete, beginner-friendly examples.'){
- const key=getKey();if(!key)throw Error('Connect your Gemini API key in Settings first.');
- const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:.7,maxOutputTokens:1800}})});
- const data=await res.json();if(!res.ok)throw Error(data.error?.message||'API request failed. Check key or free-tier quota.');
- return data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'No text response received.';
+:root {
+  --bg:#090b14;
+  --panel:#111525;
+  --panel2:#191f32;
+  --text:#f5f6ff;
+  --muted:#929ab5;
+  --accent:#8b7cff;
+  --border:#272e45;
 }
-async function runChat(){let v=$('chatInput').value.trim();if(!v)return;$('chatInput').value='';addBubble('You',v);$('sendBtn').disabled=true;$('sendBtn').textContent='…';try{let a=await ask(v);addBubble('KKAI',a)}catch(e){addBubble('KKAI','Error: '+e.message)}finally{$('sendBtn').disabled=false;$('sendBtn').textContent='Send'}}
-$('sendBtn').onclick=runChat;$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();runChat()}});
-$('clearChat').onclick=()=>{$('chatLog').innerHTML='';history=[]};
-document.querySelectorAll('.quick').forEach(b=>b.onclick=()=>{$('chatInput').value=b.dataset.p;document.querySelector('[data-tab="chat"]').click()});
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['chat','coding','image'].forEach(t=>$(t+'Panel').style.display=t===b.dataset.tab?(t==='chat'?'grid':'block'):'none')});
-$('saveKey').onclick=()=>{let k=$('apiKey').value.trim();if(!k){alert('Paste a key first.');return}localStorage.setItem('kkai_gemini_key',k);status();alert('Saved in this browser only.')};
-$('forgetKey').onclick=()=>{localStorage.removeItem('kkai_gemini_key');status()};
-async function codeTask(kind){let code=$('codeInput').value.trim();if(!code){$('codeResult').textContent='First paste code or describe what you want to build.';return}let prompt=kind==='explain'?'Explain this '+$('codeLang').value+' code for a beginner. Include what each main part does:\n'+code:kind==='debug'?'Review this '+$('codeLang').value+' code for bugs. Explain the problem and show a corrected version:\n'+code:'Create complete beginner-friendly '+$('codeLang').value+' code for this request:\n'+code;$('codeResult').textContent='KKAI is thinking…';try{$('codeResult').textContent=await ask(prompt,'You are KKAI Coding Lab, a patient coding tutor. Provide accurate code, explain assumptions, and do not claim to run code unless you did.')}catch(e){$('codeResult').textContent='Error: '+e.message}}
-$('explainCode').onclick=()=>codeTask('explain');$('debugCode').onclick=()=>codeTask('debug');$('writeCode').onclick=()=>codeTask('write');
-$('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('codeResult').textContent);alert('Copied')}catch(e){alert('Select and copy the text manually.')}};
-$('improvePrompt').onclick=async()=>{let p=$('imagePrompt').value.trim();if(!p)return;$('imageResult').textContent='Improving prompt…';try{$('imageResult').textContent=await ask('Turn this idea into a detailed image-generation prompt. Include subject, setting, lighting, composition, mood and visual style. Do not add text or logos unless requested:\n'+p)}catch(e){$('imageResult').textContent='Error: '+e.message}};
-$('copyPrompt').onclick=async()=>{try{await navigator.clipboard.writeText($('imageResult').textContent);alert('Copied')}catch(e){alert('Select and copy the prompt manually.')}};
-$('voiceBtn').onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){addBubble('KKAI','Voice input is not supported in this browser. You can type your message.');return}let r=new SR();r.lang='hi-IN';r.onresult=e=>{$('chatInput').value=e.results[0][0].transcript};r.onerror=()=>addBubble('KKAI','Microphone input did not work. Check browser permission.');r.start()};
-status();
-})();
-</script></body></html>
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial, sans-serif;min-height:100vh;
+}
+header{
+  padding:17px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  background:#0d1020;position:sticky;top:0;z-index:5;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--accent)}
+.status{font-size:12px;color:#a6e6bb}
+main{max-width:850px;margin:auto;padding:22px 15px 130px}
+h1{font-size:27px;margin:8px 0}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:24px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:20px}
+.tab{
+  padding:13px 5px;border:1px solid var(--border);
+  background:var(--panel);color:var(--text);
+  border-radius:13px;font-size:13px;font-weight:bold;
+  cursor:pointer;
+}
+.tab.active{background:#29234d;border-color:var(--accent);color:#c9c1ff}
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:17px;padding:17px;min-height:350px;
+}
+.panel-head{font-weight:bold;font-size:17px;margin-bottom:5px}
+.panel-desc{color:var(--muted);font-size:13px;margin-bottom:18px}
+.messages{display:flex;flex-direction:column;gap:13px}
+.message{
+  padding:13px 14px;border-radius:13px;line-height:1.55;
+  font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;
+  max-width:95%;
+}
+.bot{background:var(--panel2);align-self:flex-start}
+.user{background:#342c68;align-self:flex-end}
+.loading{color:var(--muted);font-style:italic}
+.composer{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#0d1020;border-top:1px solid var(--border);
+  padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+}
+.composer-inner{max-width:850px;margin:auto;display:flex;gap:9px}
+textarea{
+  flex:1;resize:none;min-height:48px;max-height:130px;
+  border:1px solid var(--border);border-radius:13px;
+  background:var(--panel);color:var(--text);
+  padding:14px;font-size:14px;outline:none;
+}
+button{font-family:inherit}
+.send{
+  border:0;border-radius:13px;background:var(--accent);
+  color:white;font-weight:bold;padding:0 19px;cursor:pointer;
+}
+.send:disabled{opacity:.5}
+.actions{display:flex;justify-content:space-between;margin-top:12px}
+.small-btn{
+  background:transparent;color:var(--muted);
+  border:1px solid var(--border);border-radius:9px;
+  padding:8px 11px;font-size:12px;cursor:pointer;
+}
+.notice{font-size:11px;color:var(--muted);text-align:center;margin-top:9px}
+.error{color:#ff9b9b}
+@media(max-width:430px){
+  main{padding:17px 11px 125px}
+  .panel{padding:13px}
+  .tab{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">K<span>K</span>AI</div>
+  <div class="status" id="status">● Connecting...</div>
+</header>
+
+<main>
+  <h1>Your ideas. One AI workspace.</h1>
+  <div class="subtitle">Personal assistant · Coding helper · Image prompt studio</div>
+
+  <div class="tabs">
+    <button class="tab active" data-mode="assistant">✦ Assistant</button>
+    <button class="tab" data-mode="coding">⌘ Coding</button>
+    <button class="tab" data-mode="image">▧ Image Studio</button>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head" id="modeTitle">Chat with KKAI</div>
+    <div class="panel-desc" id="modeDesc">Ask questions, learn, plan, or brainstorm.</div>
+
+    <div class="messages" id="messages">
+      <div class="message bot">Hi! I'm KKAI. How can I help you today?</div>
+    </div>
+
+    <div class="actions">
+      <button class="small-btn" id="clearBtn">Clear chat</button>
+      <span style="font-size:11px;color:#929ab5">AI Workspace</span>
+    </div>
+  </section>
+</main>
+
+<div class="composer">
+  <div class="composer-inner">
+    <textarea id="prompt" rows="1" placeholder="Message KKAI..."></textarea>
+    <button class="send" id="sendBtn">Send</button>
+  </div>
+  <div class="notice">KKAI AI · Responses may take a few seconds</div>
+</div>
+
+<script>
+const messages = document.getElementById("messages");
+const promptBox = document.getElementById("prompt");
+const sendBtn = document.getElementById("sendBtn");
+const statusText = document.getElementById("status");
+
+let mode = "assistant";
+let busy = false;
+
+const modes = {
+  assistant: {
+    title: "Chat with KKAI",
+    desc: "Ask questions, learn, plan, or brainstorm.",
+    welcome: "Hi! I'm KKAI. How can I help you today?"
+  },
+  coding: {
+    title: "KKAI Coding Lab",
+    desc: "Build websites, learn programming, and solve coding problems.",
+    welcome: "Welcome to Coding Lab! What are we building today?"
+  },
+  image: {
+    title: "KKAI Image Studio",
+    desc: "Create detailed prompts for your AI image ideas.",
+    welcome: "Welcome to Image Studio! Describe the image you want to create."
+  }
+};
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    mode = button.dataset.mode;
+
+    document.querySelectorAll(".tab").forEach(tab =>
+      tab.classList.toggle("active", tab === button)
+    );
+
+    document.getElementById("modeTitle").textContent = modes[mode].title;
+    document.getElementById("modeDesc").textContent = modes[mode].desc;
+
+    messages.innerHTML = "";
+    addMessage(modes[mode].welcome, "bot");
+  });
+});
+
+function addMessage(text, type) {
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  messages.appendChild(div);
+  window.scrollTo(0, document.body.scrollHeight);
+  return div;
+}
+
+async function sendMessage() {
+  const prompt = promptBox.value.trim();
+
+  if (!prompt || busy) return;
+
+  busy = true;
+  sendBtn.disabled = true;
+
+  addMessage(prompt, "user");
+  promptBox.value = "";
+
+  const loading = addMessage("KKAI is thinking...", "bot loading");
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt, mode })
+    });
+
+    const data = await response.json();
+
+    loading.remove();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Something went wrong.");
+    }
+
+    addMessage(data.text || "No response received.", "bot");
+
+  } catch (error) {
+    loading.remove();
+    addMessage("Error: " + error.message, "bot error");
+  } finally {
+    busy = false;
+    sendBtn.disabled = false;
+    promptBox.focus();
+  }
+}
+
+sendBtn.addEventListener("click", sendMessage);
+
+promptBox.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+});
+
+document.getElementById("clearBtn").addEventListener("click", () => {
+  messages.innerHTML = "";
+  addMessage(modes[mode].welcome, "bot");
+});
+
+async function checkBackend() {
+  try {
+    const response = await fetch("/api/chat");
+    const data = await response.json();
+
+    if (data.ok && data.configured) {
+      statusText.textContent = "● AI Backend Ready";
+      statusText.style.color = "#a6e6bb";
+    } else {
+      statusText.textContent = "● API Key Not Configured";
+      statusText.style.color = "#ffcc80";
+    }
+  } catch {
+    statusText.textContent = "● Backend Offline";
+    statusText.style.color = "#ff9b9b";
+  }
+}
+
+checkBackend();
+</script>
+</body>
+</html>
